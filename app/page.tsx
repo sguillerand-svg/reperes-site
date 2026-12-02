@@ -1,13 +1,15 @@
 import Link from "next/link";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Eyebrow from "@/components/ui/Eyebrow";
-import { UNIVERS } from "@/lib/formations/univers";
-import { SITE } from "@/lib/site";
+import HeroReveal from "@/components/motion/HeroReveal";
+import Reveal from "@/components/motion/Reveal";
+import Stagger from "@/components/motion/Stagger";
+import { UNIVERS, CATALOGUE_COUNT } from "@/lib/formations";
 
 const STATS = [
   { k: "10", l: "formateurs experts" },
   { k: "7", l: "univers de compétences" },
-  { k: "120+", l: "formations au catalogue" },
+  { k: `${CATALOGUE_COUNT}`, l: "formations au catalogue" },
   { k: "100%", l: "finançable OPCO / sur mesure" },
 ];
 
@@ -50,10 +52,12 @@ export default function Home() {
     <>
       {/* ============ HERO ============ */}
       <section className="technical-grid relative overflow-hidden">
-        <div className="container-repere relative py-24 md:py-32">
-          <Eyebrow className="mb-8">
-            Organisme de formation · Cabinet Power Platform
-          </Eyebrow>
+        <HeroReveal className="container-repere relative py-24 md:py-32">
+          <div data-hero-eyebrow>
+            <Eyebrow className="mb-8">
+              Organisme de formation · Cabinet Power Platform
+            </Eyebrow>
+          </div>
 
           <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] sm:text-6xl md:text-7xl">
             <span className="line-mask">
@@ -67,13 +71,16 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
+          <p
+            data-hero-sub
+            className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft"
+          >
             REPÈRES monte en compétences vos collaborateurs sur Power Platform,
             Microsoft 365, la bureautique et l&apos;IA — et déploie, quand il le
             faut, les applications et automatisations qui vont avec.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div data-hero-cta className="mt-10 flex flex-wrap items-center gap-3">
             <ButtonLink href="/formations">
               Explorer le catalogue
               <span aria-hidden>→</span>
@@ -83,11 +90,10 @@ export default function Home() {
             </ButtonLink>
           </div>
 
-          {/* Repères décoratifs */}
           <span className="repere-cross absolute left-6 top-6 hidden md:block" />
           <span className="repere-cross absolute right-6 top-6 hidden md:block" />
           <span className="repere-cross absolute bottom-6 left-6 hidden md:block" />
-        </div>
+        </HeroReveal>
 
         {/* Bande de stats */}
         <div className="border-y border-line bg-paper-2/60">
@@ -106,7 +112,7 @@ export default function Home() {
 
       {/* ============ BARRE DE PREUVE (marquee) ============ */}
       <section className="overflow-hidden border-b border-line bg-navy py-4 text-white">
-        <div className="flex items-center gap-10 whitespace-nowrap">
+        <div className="animate-marquee flex w-max items-center gap-10 whitespace-nowrap">
           {[...PROOF, ...PROOF].map((p, i) => (
             <span
               key={i}
@@ -123,13 +129,15 @@ export default function Home() {
 
       {/* ============ DIFFÉRENCIATEUR FORMER / FAIRE ============ */}
       <section className="container-repere py-24">
-        <Eyebrow className="mb-4">Notre singularité</Eyebrow>
-        <h2 className="max-w-3xl text-3xl md:text-5xl">
-          Un organisme de formation doublé d&apos;un cabinet qui met vraiment les
-          mains dans le cambouis.
-        </h2>
+        <Reveal>
+          <Eyebrow className="mb-4">Notre singularité</Eyebrow>
+          <h2 className="max-w-3xl text-3xl md:text-5xl">
+            Un organisme de formation doublé d&apos;un cabinet qui met vraiment
+            les mains dans le cambouis.
+          </h2>
+        </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line md:grid-cols-2">
+        <Stagger className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line md:grid-cols-2">
           <div className="bg-paper p-8 md:p-10">
             <span className="eyebrow text-cobalt">FORMER</span>
             <h3 className="mt-4 text-2xl">Transmettre l&apos;autonomie</h3>
@@ -166,13 +174,13 @@ export default function Home() {
               )}
             </ul>
           </div>
-        </div>
+        </Stagger>
       </section>
 
       {/* ============ UNIVERS ============ */}
       <section className="border-y border-line bg-paper-2/40">
         <div className="container-repere py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow className="mb-4">Le catalogue</Eyebrow>
               <h2 className="max-w-2xl text-3xl md:text-5xl">
@@ -180,11 +188,11 @@ export default function Home() {
               </h2>
             </div>
             <ButtonLink href="/formations" variant="ghost">
-              Voir les 120+ formations →
+              Voir les {CATALOGUE_COUNT} formations →
             </ButtonLink>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[2px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {UNIVERS.map((u) => (
               <Link
                 key={u.id}
@@ -208,7 +216,6 @@ export default function Home() {
                 </p>
               </Link>
             ))}
-            {/* Carte CTA pour compléter la grille */}
             <Link
               href="/contact"
               className="group flex flex-col justify-between bg-navy p-7 text-white transition-colors hover:bg-navy-2"
@@ -221,18 +228,20 @@ export default function Home() {
                 </p>
               </div>
             </Link>
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* ============ MÉTHODE ============ */}
       <section className="container-repere py-24">
-        <Eyebrow className="mb-4">La méthode REPÈRES</Eyebrow>
-        <h2 className="max-w-3xl text-3xl md:text-5xl">
-          CAP, TRAJET, ANCRAGE. On ne forme pas pour cocher une case.
-        </h2>
+        <Reveal>
+          <Eyebrow className="mb-4">La méthode REPÈRES</Eyebrow>
+          <h2 className="max-w-3xl text-3xl md:text-5xl">
+            CAP, TRAJET, ANCRAGE. On ne forme pas pour cocher une case.
+          </h2>
+        </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <Stagger className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
           {METHODE.map((m, i) => (
             <div key={m.nom} className="relative">
               <div className="flex items-baseline gap-3">
@@ -249,12 +258,12 @@ export default function Home() {
               <p className="mt-3 text-ink-soft">{m.desc}</p>
             </div>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       {/* ============ EXPERTISE TEASER ============ */}
       <section className="border-y border-line bg-paper-2/40">
-        <div className="container-repere grid grid-cols-1 gap-12 py-24 md:grid-cols-2 md:items-center">
+        <Reveal className="container-repere grid grid-cols-1 gap-12 py-24 md:grid-cols-2 md:items-center">
           <div>
             <Eyebrow className="mb-4">Le cabinet</Eyebrow>
             <h2 className="text-3xl md:text-5xl">
@@ -290,12 +299,12 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ============ CTA FINAL ============ */}
       <section className="technical-grid-navy bg-navy">
-        <div className="container-repere flex flex-col items-start gap-8 py-20 md:flex-row md:items-center md:justify-between">
+        <Reveal className="container-repere flex flex-col items-start gap-8 py-20 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="max-w-2xl text-3xl text-white md:text-4xl">
               Parlons de vos équipes, de vos outils et de vos objectifs.
@@ -309,7 +318,7 @@ export default function Home() {
             Demander un devis
             <span aria-hidden>→</span>
           </ButtonLink>
-        </div>
+        </Reveal>
       </section>
     </>
   );

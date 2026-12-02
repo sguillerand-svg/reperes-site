@@ -134,6 +134,20 @@ h4 {
     outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
   }
+
+  /* Défilement horizontal continu (barre de preuve) */
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+    will-change: transform;
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Accessibilité : réduction de mouvement */
