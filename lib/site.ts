@@ -22,6 +22,9 @@ export const SITE = {
   formateurs: 10,
 } as const;
 
+/** Préfixe d'URL pour les assets (vide en local/Vercel, "/reperes-site" sur GitHub Pages). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export interface NavItem {
   label: string;
   href: string;

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { ALL_SLUGS } from "@/lib/formations";
 
+export const dynamic = "force-static";
+
 const STATIC_PATHS = [
   "",
   "/formations",

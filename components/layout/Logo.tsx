@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BASE_PATH } from "@/lib/site";
 
 /**
  * Logo REPÈRES (fichier fourni par le client, fond rendu transparent).
- * Utilisé tel quel sur fond clair comme sur fond sombre.
- * `onNavy` est accepté pour compatibilité mais le même logo convient aux deux.
+ * Image simple (unoptimized) préfixée par BASE_PATH pour fonctionner aussi
+ * bien en local/Vercel que sous le sous-chemin de GitHub Pages.
  */
 export default function Logo({
   className = "",
@@ -18,12 +18,12 @@ export default function Logo({
       aria-label="REPÈRES — accueil"
       className={`inline-flex items-center ${className}`}
     >
-      <Image
-        src="/logo-full.png"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${BASE_PATH}/logo-full.png`}
         alt="REPÈRES"
         width={88}
         height={89}
-        priority
         className="h-11 w-auto"
       />
     </Link>
