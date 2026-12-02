@@ -6,20 +6,23 @@
    ============================================================ */
 
 @theme {
-  /* --- Couleurs --- */
-  --color-paper: #f4f6fa; /* fond papier clair */
-  --color-paper-2: #eaeef6; /* papier légèrement plus dense */
-  --color-ink: #0b1220; /* encre quasi-noire bleutée */
-  --color-ink-soft: #35425a; /* texte secondaire */
-  --color-ink-faint: #7e8aa3; /* texte tertiaire / légendes */
-  --color-navy: #0a1a3a; /* bandeaux navy */
-  --color-navy-2: #0f2552; /* navy plus clair pour dégradés */
-  --color-cobalt: #1a4fe0; /* accent principal */
-  --color-cobalt-600: #143fc0; /* cobalt pressé */
-  --color-cobalt-050: #e7edfd; /* cobalt très clair (fonds) */
-  --color-line: #d4dbe8; /* hairlines sur papier */
-  --color-line-strong: #b9c3d6; /* hairlines appuyées */
-  --color-line-navy: rgba(255, 255, 255, 0.12); /* hairlines sur navy */
+  /* --- Couleurs — alignées sur le logo REPÈRES (rouge, or, gris) --- */
+  --color-paper: #f6f5f2; /* papier chaud */
+  --color-paper-2: #ecebe6; /* papier plus dense */
+  --color-ink: #1c1b1a; /* encre anthracite chaude */
+  --color-ink-soft: #4b4744; /* texte secondaire */
+  --color-ink-faint: #8a8580; /* texte tertiaire / légendes */
+  --color-navy: #262321; /* bandeaux sombres (graphite chaud) */
+  --color-navy-2: #37332f; /* graphite plus clair pour dégradés */
+  --color-cobalt: #d7361a; /* accent principal = rouge REPÈRES */
+  --color-cobalt-600: #b32a11; /* rouge pressé */
+  --color-cobalt-050: #fbe9e4; /* rouge très clair (fonds) */
+  --color-gold: #f1be1b; /* or REPÈRES — accent secondaire */
+  --color-gold-600: #cf9f00; /* or assombri */
+  --color-grey-brand: #948e8e; /* gris de marque */
+  --color-line: #e0ddd7; /* hairlines sur papier */
+  --color-line-strong: #c9c4bc; /* hairlines appuyées */
+  --color-line-navy: rgba(255, 255, 255, 0.12); /* hairlines sur fond sombre */
 
   /* --- Typographie --- */
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;

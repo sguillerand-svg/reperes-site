@@ -119,7 +119,7 @@ export default function Home() {
               className="flex items-center gap-10 font-mono text-sm uppercase tracking-widest text-white/70"
             >
               {p}
-              <span aria-hidden className="text-cobalt">
+              <span aria-hidden className="text-gold">
                 +
               </span>
             </span>

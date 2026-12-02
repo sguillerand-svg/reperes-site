@@ -1,12 +1,13 @@
 import Link from "next/link";
+import Image from "next/image";
 
 /**
- * Marque mot (wordmark) REPÈRES, en attendant l'intégration du logo fourni.
- * La petite croix de repère « + » rappelle la grille technique de la DA.
+ * Logo REPÈRES (fichier fourni par le client, fond rendu transparent).
+ * Utilisé tel quel sur fond clair comme sur fond sombre.
+ * `onNavy` est accepté pour compatibilité mais le même logo convient aux deux.
  */
 export default function Logo({
   className = "",
-  onNavy = false,
 }: {
   className?: string;
   onNavy?: boolean;
@@ -15,19 +16,16 @@ export default function Logo({
     <Link
       href="/"
       aria-label="REPÈRES — accueil"
-      className={`group inline-flex items-baseline gap-1.5 font-display text-xl font-semibold tracking-tight ${
-        onNavy ? "text-white" : "text-ink"
-      } ${className}`}
+      className={`inline-flex items-center ${className}`}
     >
-      <span
-        aria-hidden
-        className={`font-mono text-sm font-normal ${
-          onNavy ? "text-white/60" : "text-cobalt"
-        } transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-90`}
-      >
-        +
-      </span>
-      <span>REPÈRES</span>
+      <Image
+        src="/logo-full.png"
+        alt="REPÈRES"
+        width={88}
+        height={89}
+        priority
+        className="h-11 w-auto"
+      />
     </Link>
   );
 }
