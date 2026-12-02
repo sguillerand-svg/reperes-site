@@ -6,12 +6,14 @@ import { developpement } from "./data/developpement";
 import { bureautique } from "./data/bureautique";
 import { digitalMultimedia } from "./data/digital-multimedia";
 import { ia } from "./data/ia";
+import { applyPricing } from "./pricing";
 
 export type { Formation, UniversId, ProgramModule, Niveau } from "./types";
 export { UNIVERS, getUnivers } from "./univers";
 export type { Univers } from "./univers";
+export { RATE_PER_DAY, CERT_PREMIUM, priceFor } from "./pricing";
 
-/** Catalogue complet, dans l'ordre des univers. */
+/** Catalogue complet, dans l'ordre des univers, avec tarifs inter calculés. */
 export const FORMATIONS: Formation[] = [
   ...powerPlatform,
   ...microsoft365,
@@ -20,7 +22,7 @@ export const FORMATIONS: Formation[] = [
   ...bureautique,
   ...digitalMultimedia,
   ...ia,
-];
+].map(applyPricing);
 
 // Garde-fou : des slugs dupliqués casseraient le routage SSG.
 const seen = new Set<string>();
