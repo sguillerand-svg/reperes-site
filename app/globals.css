@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
+/* ============================================================
+   REPÈRES — Direction artistique « TRACÉ »
+   Papier clair, grille technique, cobalt, bandeaux navy.
+   ============================================================ */
+
+@theme {
+  /* --- Couleurs --- */
+  --color-paper: #f4f6fa; /* fond papier clair */
+  --color-paper-2: #eaeef6; /* papier légèrement plus dense */
+  --color-ink: #0b1220; /* encre quasi-noire bleutée */
+  --color-ink-soft: #35425a; /* texte secondaire */
+  --color-ink-faint: #7e8aa3; /* texte tertiaire / légendes */
+  --color-navy: #0a1a3a; /* bandeaux navy */
+  --color-navy-2: #0f2552; /* navy plus clair pour dégradés */
+  --color-cobalt: #1a4fe0; /* accent principal */
+  --color-cobalt-600: #143fc0; /* cobalt pressé */
+  --color-cobalt-050: #e7edfd; /* cobalt très clair (fonds) */
+  --color-line: #d4dbe8; /* hairlines sur papier */
+  --color-line-strong: #b9c3d6; /* hairlines appuyées */
+  --color-line-navy: rgba(255, 255, 255, 0.12); /* hairlines sur navy */
+
+  /* --- Typographie --- */
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  /* --- Rythme --- */
+  --radius-card: 2px;
+  --spacing-gutter: 1.5rem;
+
+  /* --- Transitions --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --grid-size: 28px;
+  --grid-color: rgba(11, 18, 32, 0.045);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* ============================================================
+   Utilitaires TRACÉ
+   ============================================================ */
+
+@layer utilities {
+  /* Grille technique en fond */
+  .technical-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  .technical-grid-navy {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  /* Étiquette technique mono */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  /* Conteneur principal */
+  .container-repere {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-repere {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Hairline cross (petite croix de repère aux intersections) */
+  .repere-cross::before {
+    content: "+";
+    color: var(--color-ink-faint);
+    font-family: var(--font-mono);
+    font-weight: 400;
+  }
+
+  /* Masque de révélation (animations) */
+  .line-mask {
+    overflow: hidden;
+    display: block;
+  }
+
+  .focus-ring {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+/* Accessibilité : réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
